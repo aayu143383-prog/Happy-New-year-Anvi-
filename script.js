@@ -107,7 +107,7 @@ const DEFAULT_TEXT = {
    ============================================================ */
 const MEMORIES = [
   {
-    src: "images/frame.png",
+    src: "frame.png",
     tag: "Our Online Memories Frame",
     caption: "These are the memories we made throughout the entire year. ✨💖"
   }
