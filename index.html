@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 ✨ | A Special Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-heart">♥</span>
+      <span class="brand-text" data-text="brandText">2027 EDITION</span>
+    </div>
+
+    <nav class="step-dots" aria-label="Page navigation">
+      <button class="dot active" data-target="1" title="Page 1"></button>
+      <button class="dot" data-target="2" title="Page 2"></button>
+      <button class="dot" data-target="3" title="Page 3"></button>
+      <button class="dot" data-target="4" title="Page 4"></button>
+      <button class="dot" data-target="5" title="Page 5"></button>
+      <button class="dot" data-target="6" title="Page 6"></button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="editToggle" class="icon-btn" type="button" aria-label="Edit text" title="Customize every text">
+        <span>✏️</span>
+      </button>
+      <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sparkle sound">
+        <span id="soundIcon">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-heart-wrap">
+      <div class="loader-ring"></div>
+      <div class="loader-heart">♥</div>
+    </div>
+    <p id="loaderMessage" class="loader-msg">Opening the next chapter...</p>
+  </div>
+
+  <main class="stage">
+
+    <!-- PAGE 1: WELCOME -->
+    <section id="page-1" class="page active" data-page="1">
+      <div class="glass-card hero-card">
+        <div class="issue-tag" data-text="p1Tag"></div>
+
+        <div class="hero-heart-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 110" class="glow-heart-svg">
+            <defs>
+              <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe5b4"/>
+                <stop offset="45%" stop-color="#ff8fab"/>
+                <stop offset="100%" stop-color="#c9184a"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#roseGoldGrad)" d="M60 100 C60 100 10 68 10 34 C10 17 24 6 38 6 C48 6 56 12 60 21 C64 12 72 6 82 6 C96 6 110 17 110 34 C110 68 60 100 60 100 Z"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow" data-text="p1Eyebrow"></p>
+        <h1 class="display-title">
+          <span class="title-script" data-text="p1TitleScript"></span>
+          <span class="title-year" data-text="p1Year"></span>
+        </h1>
+        <p class="hero-subtitle" id="p1Subtitle"></p>
+
+        <div class="intro-loader-box">
+          <div class="loader-track">
+            <div id="introProgressFill" class="loader-fill"></div>
+          </div>
+          <div class="loader-meta">
+            <span id="introStatusText"></span>
+            <span id="introPercent">0%</span>
+          </div>
+        </div>
+
+        <div id="countdownGrid" class="countdown-grid" aria-label="Countdown to 2027">
+          <div class="cd-box"><span id="cdDays">00</span><small data-text="cdDaysLabel"></small></div>
+          <div class="cd-box"><span id="cdHours">00</span><small data-text="cdHoursLabel"></small></div>
+          <div class="cd-box"><span id="cdMins">00</span><small data-text="cdMinsLabel"></small></div>
+          <div class="cd-box"><span id="cdSecs">00</span><small data-text="cdSecsLabel"></small></div>
+        </div>
+
+        <button id="btnStart" class="cta-btn primary-btn" type="button" disabled>
+          <span id="btnStartLabel"></span>
+          <span class="btn-arrow">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SEALED LETTER -->
+    <section id="page-2" class="page" data-page="2">
+      <div class="glass-card letter-card">
+        <div class="issue-tag" data-text="p2Tag"></div>
+
+        <div class="envelope-stage">
+          <div id="envelopeSeal" class="wax-seal-card" role="button" tabindex="0" aria-label="Tap to open letter">
+            <div class="seal-heart">♥</div>
+            <p class="seal-title" data-text="p2SealTitle"></p>
+            <span class="seal-hint" data-text="p2SealHint"></span>
+          </div>
+
+          <article id="letterPaper" class="letter-paper hidden">
+            <div class="letter-header">
+              <span class="letter-date" data-text="p2LetterDate"></span>
+              <h2 class="letter-greeting" id="p2Greeting"></h2>
+            </div>
+
+            <div class="letter-body">
+              <p data-text="p2Para1"></p>
+              <p data-text="p2Para2"></p>
+              <p class="letter-highlight" data-text="p2Quote"></p>
+            </div>
+
+            <div class="letter-sign">
+              <span class="sign-line" data-text="p2SignLine"></span>
+              <span class="sign-name" data-text="senderName"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="nav-actions">
+          <button class="cta-btn ghost-btn" type="button" data-goto="1" data-text="p2BackBtn"></button>
+          <button class="cta-btn primary-btn" type="button" data-goto="3" data-text="p2NextBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SORRY PAGE -->
+    <section id="page-3" class="page" data-page="3">
+      <div class="glass-card sorry-card">
+        <div class="issue-tag" data-text="p3Tag"></div>
+        <h2 class="section-heading">
+          <span data-text="p3HeadingStart"></span>
+          <span class="italic-gold" data-text="p3HeadingGold"></span>
+        </h2>
+        <p class="section-sub" data-text="p3Subtitle"></p>
+
+        <div class="apology-list">
+          <button class="apology-item" type="button" data-apology="1">
+            <div class="apology-head">
+              <span class="apology-badge">01</span>
+              <span class="apology-title" data-text="apTitle1"></span>
+              <span class="apology-arrow">+</span>
+            </div>
+            <p class="apology-body" data-text="apBody1"></p>
+          </button>
+
+          <button class="apology-item" type="button" data-apology="2">
+            <div class="apology-head">
+              <span class="apology-badge">02</span>
+              <span class="apology-title" data-text="apTitle2"></span>
+              <span class="apology-arrow">+</span>
+            </div>
+            <p class="apology-body" data-text="apBody2"></p>
+          </button>
+
+          <button class="apology-item" type="button" data-apology="3">
+            <div class="apology-head">
+              <span class="apology-badge">03</span>
+              <span class="apology-title" data-text="apTitle3"></span>
+              <span class="apology-arrow">+</span>
+            </div>
+            <p class="apology-body" data-text="apBody3"></p>
+          </button>
+        </div>
+
+        <div class="promise-card">
+          <span class="promise-label" data-text="p3PromiseLabel"></span>
+          <p class="promise-text" data-text="p3PromiseText"></p>
+        </div>
+
+        <div class="forgive-area">
+          <button id="btnForgive" class="cta-btn forgive-btn" type="button">
+            <span data-text="p3ForgiveBtnText"></span>
+          </button>
+          <p id="forgiveStatus" class="forgive-status" aria-live="polite"></p>
+        </div>
+
+        <div class="nav-actions">
+          <button class="cta-btn ghost-btn" type="button" data-goto="2" data-text="p3BackBtn"></button>
+          <button class="cta-btn primary-btn" type="button" data-goto="4" data-text="p3NextBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ONLINE MEMORIES FRAME -->
+    <section id="page-4" class="page" data-page="4">
+      <div class="glass-card memories-card">
+        <div class="issue-tag" data-text="p4Tag"></div>
+        <h2 class="section-heading">
+          <span data-text="p4HeadingStart"></span>
+          <span class="italic-gold" data-text="p4HeadingGold"></span>
+        </h2>
+        <p class="section-sub" data-text="p4Subtitle"></p>
+
+        <div id="memoriesGrid" class="memories-grid" aria-label="Online memory photos"></div>
+        <div class="frame-note-box">
+          <p id="p4FrameNote" data-text="p4FrameNote"></p>
+        </div>
+        <p class="mem-hint" id="memCountText"></p>
+
+        <div class="nav-actions">
+          <button class="cta-btn ghost-btn" type="button" data-goto="3" data-text="p4BackBtn"></button>
+          <button class="cta-btn primary-btn" type="button" data-goto="5" data-text="p4NextBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: 4 REASONS + SCRATCH CARD -->
+    <section id="page-5" class="page" data-page="5">
+      <div class="glass-card gallery-card">
+        <div class="issue-tag" data-text="p5Tag"></div>
+        <h2 class="section-heading">
+          <span data-text="p5HeadingStart"></span>
+          <span class="italic-gold" data-text="p5HeadingGold"></span>
+        </h2>
+        <p class="section-sub" data-text="p5Subtitle"></p>
+
+        <div class="reasons-grid">
+          <button class="reason-card" type="button" data-card="1">
+            <div class="reason-front">
+              <span class="reason-num">01</span>
+              <span class="reason-icon">✨</span>
+              <h3 data-text="rTitle1"></h3>
+              <span class="tap-label" data-text="cardTapLabel"></span>
+            </div>
+            <div class="reason-back">
+              <span class="back-heart">♥</span>
+              <p data-text="rText1"></p>
+            </div>
+          </button>
+
+          <button class="reason-card" type="button" data-card="2">
+            <div class="reason-front">
+              <span class="reason-num">02</span>
+              <span class="reason-icon">💎</span>
+              <h3 data-text="rTitle2"></h3>
+              <span class="tap-label" data-text="cardTapLabel"></span>
+            </div>
+            <div class="reason-back">
+              <span class="back-heart">♥</span>
+              <p data-text="rText2"></p>
+            </div>
+          </button>
+
+          <button class="reason-card" type="button" data-card="3">
+            <div class="reason-front">
+              <span class="reason-num">03</span>
+              <span class="reason-icon">🌙</span>
+              <h3 data-text="rTitle3"></h3>
+              <span class="tap-label" data-text="cardTapLabel"></span>
+            </div>
+            <div class="reason-back">
+              <span class="back-heart">♥</span>
+              <p data-text="rText3"></p>
+            </div>
+          </button>
+
+          <button class="reason-card" type="button" data-card="4">
+            <div class="reason-front">
+              <span class="reason-num">04</span>
+              <span class="reason-icon">🌸</span>
+              <h3 data-text="rTitle4"></h3>
+              <span class="tap-label" data-text="cardTapLabel"></span>
+            </div>
+            <div class="reason-back">
+              <span class="back-heart">♥</span>
+              <p data-text="rText4"></p>
+            </div>
+          </button>
+        </div>
+
+        <div class="unlocked-meter">
+          <span id="unlockedText"></span>
+        </div>
+
+        <div class="scratch-wrapper">
+          <div class="scratch-header">
+            <span data-text="scratchTitle"></span>
+            <button id="resetScratchBtn" class="tiny-link-btn" type="button" data-text="scratchResetBtn"></button>
+          </div>
+          <div class="scratch-stage">
+            <div class="scratch-secret" data-text="scratchSecret"></div>
+            <canvas id="scratchCanvas" width="520" height="104" aria-label="Scratch off foil card"></canvas>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="cta-btn ghost-btn" type="button" data-goto="4" data-text="p5BackBtn"></button>
+          <button class="cta-btn primary-btn" type="button" data-goto="6" data-text="p5NextBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: GRAND FINALE & WHATSAPP -->
+    <section id="page-6" class="page" data-page="6">
+      <div class="glass-card finale-card">
+        <div class="issue-tag" data-text="p6Tag"></div>
+
+        <div class="finale-badge" data-text="p6Badge"></div>
+        <h2 class="finale-year" data-text="p6Year"></h2>
+        <p class="finale-message" data-text="p6Message"></p>
+
+        <div class="wish-box">
+          <label for="wishInput" class="wish-label" data-text="p6WishLabel"></label>
+          <div class="wish-compose">
+            <textarea id="wishInput" rows="4" maxlength="1800" placeholder="Write anything from your heart — even 200+ words..."></textarea>
+            <div class="wish-meta-row">
+              <span id="wishWordCount" class="word-count">0 words</span>
+              <button id="sendWishBtn" class="cta-btn primary-btn wish-btn" type="button" data-text="p6SendBtn"></button>
+            </div>
+          </div>
+          <p id="wishFeedback" class="wish-feedback" aria-live="polite"></p>
+          <a id="waFallbackLink" class="wa-fallback hidden" href="#" target="_blank" rel="noopener noreferrer" data-text="p6WaFallbackText"></a>
+        </div>
+
+        <div class="celebrate-controls">
+          <button id="btnFireworks" class="mini-btn" type="button" data-text="p6FireworksBtn"></button>
+          <button id="btnHearts" class="mini-btn" type="button" data-text="p6HeartsBtn"></button>
+          <button class="mini-btn" type="button" data-goto="1" data-text="p6ReplayBtn"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Live Text Editor Modal -->
+  <div id="editorModal" class="editor-modal" aria-hidden="true" role="dialog" aria-labelledby="editorTitle">
+    <div class="editor-panel">
+      <div class="editor-head">
+        <div>
+          <h3 id="editorTitle">Customize Every Word ✏️</h3>
+          <p>Edit live below — changes save in your browser, or Copy script.js Config.</p>
+        </div>
+        <button id="closeEditorBtn" class="icon-btn" type="button" aria-label="Close editor">✕</button>
+      </div>
+      <div id="editorFields" class="editor-fields"></div>
+      <div class="editor-footer">
+        <button id="resetTextBtn" class="cta-btn ghost-btn" type="button">Reset Default</button>
+        <button id="copyConfigBtn" class="cta-btn ghost-btn" type="button">Copy script.js Config</button>
+        <button id="saveTextBtn" class="cta-btn primary-btn" type="button">Save Changes ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Memory Photo Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Memory viewer">
+    <button id="lbClose" class="icon-btn lb-close" type="button" aria-label="Close photo">✕</button>
+    <button id="lbPrev" class="icon-btn lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="Online memory">
+      <figcaption class="lb-caption">
+        <span id="lbTag" class="lb-tag"></span>
+        <p id="lbText"></p>
+      </figcaption>
+    </figure>
+    <button id="lbNext" class="icon-btn lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
